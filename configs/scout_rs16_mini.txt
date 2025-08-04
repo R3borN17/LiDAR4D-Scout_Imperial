@@ -1,0 +1,46 @@
+# Scout Imperial College Mini-Dataset Configuration  
+# Frames 1500-2000 (500 frames) for RTX 4070 6GB testing
+
+# Dataset
+dataloader = kitti360
+path = data/scout_rs16_mini
+sequence_id = scout_imperial
+preload = false
+bound = 50.0
+scale = 0.009899962448715126
+offset = [61.61418330300694, 9.665323455630215, 12.926294136974427]
+near_lidar = 0.4
+far_lidar = 150.0
+fov_lidar = [15.0, 30.0]
+num_frames = 500
+active_sensor = false
+density_scale = 1
+fp16 = true
+num_steps = 768
+
+# Mini-Dataset Optimized Architecture (Reduced for GPU memory)
+min_resolution = 32
+base_resolution = 64
+max_resolution = 2048          # Reduced from 4096
+time_resolution = 32           # Reduced from 64  
+n_levels_plane = 4
+n_features_per_level_plane = 8
+n_levels_hash = 16             # Reduced from 20
+n_features_per_level_hash = 4
+log2_hashmap_size = 20         # Reduced from 22
+
+# Neural Networks
+num_layers_flow = 3
+hidden_dim_flow = 64
+num_layers_sigma = 2
+hidden_dim_sigma = 64
+geo_feat_dim = 15
+num_layers_lidar = 3
+hidden_dim_lidar = 64
+out_lidar_dim = 2
+use_refine = false             # Disable refinement to avoid RS-16 error
+
+# Training (Optimized for mini dataset)
+iters = 5000                   # Reduced from 30000
+lr = 0.01
+eval_interval = 50             # More frequent evaluation

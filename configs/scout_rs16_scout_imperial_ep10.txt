@@ -1,0 +1,40 @@
+# Scout Imperial College LiDAR4D Configuration - Epoch 10 Checkpoint Compatible
+# This config matches the actual training parameters used for the checkpoint
+
+# Dataset
+dataloader = kitti360
+path = data/scout_rs16
+sequence_id = scout_imperial
+num_frames = 4064
+bound = 1
+scale = 0.009899962448715126
+offset = [61.61418330300694, 9.665323455630215, 12.926294136974427]
+near_lidar = 1.0
+far_lidar = 81.0
+active_sensor = False
+density_scale = 1
+fp16 = True
+num_steps = 768
+preload = False
+
+# LiDAR4D Architecture - MATCHED TO CHECKPOINT
+min_resolution = 64
+base_resolution = 512
+max_resolution = 32768
+time_resolution = 64
+n_levels_plane = 4
+n_features_per_level_plane = 8
+n_levels_hash = 8
+n_features_per_level_hash = 4
+log2_hashmap_size = 22
+
+# Neural Networks
+num_layers_flow = 3
+hidden_dim_flow = 64
+num_layers_sigma = 2
+hidden_dim_sigma = 64
+geo_feat_dim = 15
+num_layers_lidar = 3
+hidden_dim_lidar = 64
+out_lidar_dim = 2
+use_refine = True

@@ -121,6 +121,7 @@ def main():
         "10200",
         "10750",
         "11400",
+        "scout_imperial",
     ]
 
     # Specify dataloader class

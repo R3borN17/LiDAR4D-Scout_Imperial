@@ -1,0 +1,69 @@
+Bootstrap: docker
+From: pytorch/pytorch:2.1.0-cuda12.1-cudnn8-devel
+
+%post
+    # Set timezone non-interactively to avoid prompts
+    export DEBIAN_FRONTEND=noninteractive
+    export TZ=Europe/London
+    ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+    
+    # Install minimal system dependencies for LiDAR4D (following 4D NDF pattern)
+    apt-get update && apt-get install -y \
+        git \
+        build-essential \
+        wget \
+        curl \
+        vim \
+        && rm -rf /var/lib/apt/lists/*
+
+    # Install LiDAR4D Python dependencies with proper versions (constrained numpy)
+    pip install --no-cache-dir \
+        "numpy<2.0" \
+        tqdm \
+        rich \
+        scipy \
+        lpips \
+        packaging \
+        torch-ema \
+        torchmetrics \
+        opencv-python-headless \
+        tensorboardX \
+        scikit-image \
+        open3d==0.17.0 \
+        configargparse \
+        imageio==2.13.0 \
+        imageio-ffmpeg==0.4.8 \
+        pyquaternion \
+        camtools
+
+%environment
+    # CUDA environment
+    export CUDA_HOME=/usr/local/cuda
+    export PATH=$CUDA_HOME/bin:$PATH
+    export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+    
+    # A100 memory optimization
+    export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:512
+    export CUDA_LAUNCH_BLOCKING=0
+
+%runscript
+    exec "$@"
+
+%labels
+    Author lch@imperial.ac.uk
+    Version 1.0
+    Description LiDAR4D training container for Scout RS-16 on LiCO cluster
+    PyTorch 2.1.0
+    CUDA 12.1
+
+%help
+    LiDAR4D training container for Scout RS-16 LiDAR data processing.
+    
+    Contains:
+    - PyTorch 2.1.0 with CUDA 12.1 support
+    - tiny-cuda-nn compiled for neural hash grids
+    - Open3D for point cloud processing
+    - All LiDAR4D dependencies
+    
+    Usage:
+    singularity exec lidar4d_lico.sif python main_lidar4d.py --config configs/scout_rs16_scout_imperial.txt

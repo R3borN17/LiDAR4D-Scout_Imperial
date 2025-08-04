@@ -1,0 +1,41 @@
+# Scout Imperial College LiDAR4D Simulation Configuration
+# Only model and dataset parameters needed for simulation
+
+# Dataset
+dataloader = kitti360
+path = data/scout_rs16
+sequence_id = scout_imperial
+preload = false
+bound = 50.0
+scale = 0.009899962448715126
+offset = [61.61418330300694, 9.665323455630215, 12.926294136974427]
+near_lidar = 0.4
+far_lidar = 150.0
+fov_lidar = [15.0, 30.0]
+num_frames = 4064
+active_sensor = false
+density_scale = 1
+fp16 = true
+num_steps = 768
+
+# EXACT LiDAR4D Architecture (from your training)
+min_resolution = 32
+base_resolution = 64
+max_resolution = 4096
+time_resolution = 64
+n_levels_plane = 4
+n_features_per_level_plane = 8
+n_levels_hash = 20
+n_features_per_level_hash = 4
+log2_hashmap_size = 22
+
+# Neural Networks
+num_layers_flow = 3
+hidden_dim_flow = 64
+num_layers_sigma = 2
+hidden_dim_sigma = 64
+geo_feat_dim = 15
+num_layers_lidar = 3
+hidden_dim_lidar = 64
+out_lidar_dim = 2
+use_refine = true

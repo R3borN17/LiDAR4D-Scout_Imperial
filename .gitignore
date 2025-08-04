@@ -9,18 +9,47 @@ eggs/
 *.egg-info/
 *.egg
 
+# Logs and temporary files
 tmp/
 vis/
 vis*/
 log/
 log*/
 .log*
+*.log
+training_*.log
+.cache/
+
+# Large data files (exclude from GitHub)
+static_pcds_with_intensity/
+data/scout_rs16/train/
+*.bag
+*.pcd
+
+# Training outputs and results
+workspace/
+simulation/
+run/
+checkpoints/
+
+# Model files (too large for GitHub)
+*.pth
+*.ckpt
+*.params
+
+# Output files
 *.npy
-*.json
 *.tar
 *.out
 *.pkl
-*.pth
-*.params
+*.mp4
+*.avi
 
+# Original data
 data/kitti360/
+
+# Keep essential configs and small datasets
+!configs/*.txt
+!data/scout_rs16_mini/
+!requirements.txt
+!*.md

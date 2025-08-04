@@ -1,0 +1,73 @@
+# EXACT Scout Imperial College LiDAR4D Configuration
+# Based on actual training args.txt and log from your checkpoint
+
+# Dataset
+dataloader = kitti360
+path = data/scout_rs16
+sequence_id = scout_imperial
+preload = true
+bound = 50.0
+scale = 0.009899962448715126
+offset = [61.61418330300694, 9.665323455630215, 12.926294136974427]
+near_lidar = 0.4
+far_lidar = 150.0
+fov_lidar = [15.0, 30.0]
+num_frames = 4064
+
+# EXACT LiDAR4D Architecture (from your args.txt)
+min_resolution = 32
+base_resolution = 64
+max_resolution = 4096
+time_resolution = 64
+n_levels_plane = 4
+n_features_per_level_plane = 8
+n_levels_hash = 20
+n_features_per_level_hash = 4
+log2_hashmap_size = 22
+
+# Neural Networks
+num_layers_flow = 3
+hidden_dim_flow = 64
+num_layers_sigma = 2
+hidden_dim_sigma = 64
+geo_feat_dim = 15
+num_layers_lidar = 3
+hidden_dim_lidar = 64
+out_lidar_dim = 2
+
+# Training parameters
+depth_loss = l1
+depth_grad_loss = l1
+intensity_loss = mse
+raydrop_loss = mse
+flow_loss = true
+grad_loss = true
+alpha_d = 1.0
+alpha_i = 0.1
+alpha_r = 0.01
+alpha_grad = 0.1
+alpha_grad_norm = 0.1
+alpha_spatial = 0.1
+alpha_tv = 0.1
+grad_norm_smooth = false
+spatial_smooth = false
+tv_loss = false
+sobel_grad = false
+urf_loss = false
+active_sensor = false
+density_scale = 1
+intensity_scale = 1
+raydrop_ratio = 0.5
+smooth_factor = 0.2
+
+# Training schedule
+iters = 30000
+lr = 0.01
+fp16 = true
+eval_interval = 100
+num_rays_lidar = 4096
+num_steps = 1024
+patch_size_lidar = 1
+change_patch_size_lidar = [2, 8]
+change_patch_size_epoch = 2
+ema_decay = 0.95

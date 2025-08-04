@@ -66,8 +66,28 @@ class KITTI360Dataset(BaseDataset):
             print("Using sequence 11400-11450")
             frame_start = 11400
             frame_end = 11450
+        elif self.sequence_id == "scout_imperial":
+            print("Using Scout Imperial College sequence 0-4063")
+            frame_start = 0
+            frame_end = 4063
         else:
-            raise ValueError(f"Invalid sequence id: {sequence_id}")
+            # For custom sequences, try to infer from data
+            print(f"Using custom sequence {self.sequence_id}")
+            try:
+                # Try to load transform file to get frame range  
+                with open(
+                    os.path.join(self.root_path, 
+                                 f"transforms_{self.sequence_id}_train.json"),
+                    "r",
+                ) as f:
+                    temp_transform = json.load(f)
+                    frames = temp_transform["frames"]
+                    frame_ids = [f["frame_id"] for f in frames]
+                    frame_start = min(frame_ids)
+                    frame_end = max(frame_ids)
+                    print(f"Inferred frame range: {frame_start}-{frame_end}")
+            except:
+                raise ValueError(f"Invalid sequence id: {self.sequence_id}. Could not infer frame range.")
         
         print(f"Using sequence {frame_start}-{frame_end}")
         self.frame_start = frame_start

@@ -1,0 +1,7 @@
+dataloader = kitti360
+path = data/scout_rs16
+sequence_id = scout_imperial
+num_frames = 4064
+fov_lidar = [15.0, 30.0]
+scale = 0.009899962448715126
+offset = [61.61418330300694, 9.665323455630215, 12.926294136974427]
